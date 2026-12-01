@@ -43,6 +43,8 @@
                 <h1 class="max-w-[22ch] text-4xl md:text-5xl" th:text="${project.title}">Titulo</h1>
                 <p class="mt-5 max-w-prose text-lg text-ink-2" th:text="${project.summary}">Resumo</p>
 
+                <p class="mt-4 font-mono text-[12px] text-ink-3" th:text="${project.readTimeMinutes() + ' min de leitura'}">5 min de leitura</p>
+
                 <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tecnologias">
                     <li th:each="s : ${project.stack}" th:text="${s}"
                         class="rounded-card border border-line px-2 py-1 font-mono text-[12px] text-ink-2">tech</li>
