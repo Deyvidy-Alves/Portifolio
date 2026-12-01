@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:fragment="head(title, description)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="htmx-config"
+          content='{"includeIndicatorStyles":false,"responseHandling":[{"code":"204","swap":false},{"code":"422","swap":true},{"code":"429","swap":true},{"code":"503","swap":true},{"code":"[23]..","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+
+    <title th:text="${title}">Deyvidy Alves</title>
+    <meta name="description" th:content="${description}">
+    <meta name="author" content="Deyvidy Alves">
+    <meta name="theme-color" content="#0B0C0A">
+    <link rel="canonical" th:href="${canonicalUrl}">
+    <link rel="alternate" hreflang="pt-BR" th:href="${ptUrl}">
+    <link rel="alternate" hreflang="en" th:href="${enUrl}">
+    <link rel="alternate" hreflang="x-default" th:href="${ptUrl}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Deyvidy Alves">
+    <meta property="og:title" th:content="${title}">
+    <meta property="og:description" th:content="${description}">
+    <meta property="og:url" th:content="${canonicalUrl}">
+    <meta property="og:locale" th:content="${ogLocale}">
+    <meta property="og:image" th:content="${site.baseUrl + '/img/og.png'}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="preload" as="font" type="font/woff2" crossorigin th:href="@{/fonts/space-grotesk.woff2}">
+    <link rel="preload" as="font" type="font/woff2" crossorigin th:href="@{/fonts/inter-tight.woff2}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+
+    <script th:attr="nonce=${nonce}" th:src="@{/js/boot.js}"></script>
+    <script type="application/ld+json" th:attr="nonce=${nonce}" th:utext="${jsonLd}"></script>
+</head>
+<body></body>
+</html>

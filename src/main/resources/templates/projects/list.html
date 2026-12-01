@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${htmlLang}" lang="pt-BR" data-type="service">
+<head th:replace="~{fragments/head :: head(#{cases.meta.title}, #{cases.meta.description})}"></head>
+<body class="min-h-screen">
+
+<div class="bg-layer bg-halo"></div>
+<div class="bg-layer bg-grid"></div>
+<div class="bg-layer bg-grain"></div>
+
+<div id="reading-progress-bar" aria-hidden="true"><div id="reading-progress"></div></div>
+
+<a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-card focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+   th:text="#{skip}">Pular para o conteudo</a>
+
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<main id="conteudo" class="py-20 md:py-28">
+    <div class="wrap">
+
+        <!-- breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="flex items-center gap-2 font-mono text-[13px] text-ink-3">
+                <li><a th:href="${homeHref}" class="hover:text-accent" th:text="#{nav.home}">início</a></li>
+                <li aria-hidden="true">/</li>
+                <li class="text-ink-2" th:text="#{cases.breadcrumb}">casos</li>
+            </ol>
+        </nav>
+
+        <p class="label mt-8 reveal" th:text="#{cases.index}">casos</p>
+        <h1 class="reveal mt-4 max-w-[26ch] text-3xl md:text-4xl" data-i="1" th:text="#{cases.heading}">Todos os casos</h1>
+        <p class="reveal mt-4 prose-body" data-i="2" th:text="#{cases.intro}">intro</p>
+
+        <!-- explorador de stack -->
+        <div id="stack-explorer" class="mt-10 reveal" data-i="2" aria-live="polite" aria-label="Filtro por tecnologia">
+            <p class="label mb-4" th:text="#{cases.filter.label}">filtrar por tecnologia</p>
+            <div class="flex flex-wrap gap-2" role="group" th:aria-label="#{cases.filter.label}">
+                <button type="button" class="stack-filter-btn active font-mono text-[12px]" data-filter="all"
+                        th:text="#{cases.filter.all}">todas</button>
+                <th:block th:each="tech : ${allTechs}">
+                <button type="button" class="stack-filter-btn font-mono text-[12px]"
+                        th:data-filter="${tech}"
+                        th:classappend="${tech == 'Java' or tech == 'Spring Boot' ? ' stack-featured' : ''}"
+                        th:text="${tech}">tech</button>
+                </th:block>
+            </div>
+        </div>
+
+        <!-- faixa 1: casos reais -->
+        <section class="mt-12" aria-labelledby="heading-real">
+            <p id="heading-real" class="label reveal mb-6" th:text="#{work.section.real}">casos reais</p>
+            <div id="cases-grid" class="grid gap-6 md:grid-cols-2">
+                <th:block th:each="p : ${projects}">
+                <article th:if="${!p.isStudy()}"
+                         class="case-card card card-glow reveal flex flex-col gap-4"
+                         th:data-stack="${#strings.listJoin(p.stack, ',')}"
+                         data-i="0">
+                    <div class="flex items-center gap-2">
+                        <p class="label-accent" th:text="${p.stack[0]}">stack</p>
+                        <span th:if="${p.planned()}" class="rounded-card border border-line px-2 py-0.5 font-mono text-[11px] text-ink-3" th:text="#{work.status.planned}">em construcao</span>
+                    </div>
+                    <h2 class="text-xl" th:text="${p.title}">Titulo</h2>
+                    <p class="prose-body" th:text="${p.summary}">Resumo</p>
+
+                    <div th:if="${p.slug == 'pipeline-midia'}" class="flex items-baseline gap-2 font-display">
+                        <span class="text-4xl text-accent" data-count-from="6" data-count-to="50" data-count-suffix="+">50+</span>
+                        <span class="font-mono text-[13px] text-ink-3" th:text="#{work.metric.sources}">fontes/dia</span>
+                    </div>
+                    <div th:if="${p.slug == 'disco-cheio'}" class="flex items-baseline gap-2 font-display">
+                        <span class="text-4xl text-accent"><span data-count-to="19">19</span> GB</span>
+                        <span class="font-mono text-[13px] text-ink-3" th:text="#{work.metric.recovered}">recuperados</span>
+                    </div>
+
+                    <ul class="mt-1 flex flex-wrap gap-2">
+                        <li th:each="s : ${p.stack}" th:text="${s}"
+                            class="rounded-card border border-line px-2 py-1 font-mono text-[12px] text-ink-2">tech</li>
+                    </ul>
+                    <a th:href="${casesPath} + ${p.slug}"
+                       class="mt-auto inline-flex items-center gap-1 font-mono text-[13px] text-accent hover:text-accent-hover">
+                        <span th:text="#{work.read}">ler o caso</span><span aria-hidden="true">&rarr;</span>
+                    </a>
+                </article>
+                </th:block>
+            </div>
+        </section>
+
+        <!-- faixa 2: estudos de arquitetura -->
+        <section class="mt-16" aria-labelledby="heading-study">
+            <div class="reveal mb-6 flex flex-wrap items-baseline gap-4">
+                <p id="heading-study" class="label" th:text="#{work.section.study}">estudos de arquitetura</p>
+                <span class="study-badge" th:text="#{work.section.study.note}">cenario de referencia</span>
+            </div>
+            <div class="grid gap-6 md:grid-cols-3">
+                <th:block th:each="p : ${projects}">
+                <article th:if="${p.isStudy()}"
+                         class="case-card card card-glow reveal flex flex-col gap-4"
+                         th:data-stack="${#strings.listJoin(p.stack, ',')}"
+                         data-i="0">
+                    <p class="label" th:text="${p.stack[0]}">stack</p>
+                    <h2 class="text-xl" th:text="${p.title}">Titulo</h2>
+                    <p class="prose-body" th:text="${p.summary}">Resumo</p>
+                    <ul class="mt-1 flex flex-wrap gap-2">
+                        <li th:each="s : ${p.stack}" th:text="${s}"
+                            class="rounded-card border border-line px-2 py-1 font-mono text-[12px] text-ink-2">tech</li>
+                    </ul>
+                    <a th:href="${casesPath} + ${p.slug}"
+                       class="mt-auto inline-flex items-center gap-1 font-mono text-[13px] text-accent hover:text-accent-hover">
+                        <span th:text="#{work.read}">ler o caso</span><span aria-hidden="true">&rarr;</span>
+                    </a>
+                </article>
+                </th:block>
+            </div>
+        </section>
+
+        <!-- nenhum resultado (filtro) -->
+        <p id="no-results" class="mt-12 hidden font-mono text-[13px] text-ink-3" th:text="#{cases.filter.empty}">nenhum caso com essa tecnologia</p>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<div th:replace="~{fragments/cmdpalette :: cmdpalette}"></div>
+
+<script th:attr="nonce=${nonce}" th:src="@{/js/app.js}"></script>
+</body>
+</html>

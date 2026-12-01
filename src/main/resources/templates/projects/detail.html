@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${htmlLang}" lang="pt-BR" data-type="service">
+<head th:replace="~{fragments/head :: head(${project.title + ' | Deyvidy Alves'}, ${project.summary})}"></head>
+<body class="min-h-screen">
+
+<div class="bg-layer bg-halo"></div>
+<div class="bg-layer bg-grid"></div>
+<div class="bg-layer bg-grain"></div>
+
+<!-- barra de progresso de leitura -->
+<div id="reading-progress-bar" aria-hidden="true">
+  <div id="reading-progress"></div>
+</div>
+
+<a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-card focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+   th:text="#{skip}">Pular para o conteudo</a>
+
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<main id="conteudo" class="py-20 md:py-28">
+    <div class="wrap">
+
+        <!-- breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-8">
+            <ol class="flex flex-wrap items-center gap-2 font-mono text-[13px] text-ink-3">
+                <li><a th:href="${homeHref}" class="hover:text-accent" th:text="#{nav.home}">inicio</a></li>
+                <li aria-hidden="true">/</li>
+                <li><a th:href="${#strings.length(casesPath) > 1 ? #strings.substring(casesPath, 0, #strings.length(casesPath) - 1) : casesPath}" class="hover:text-accent" th:text="#{cases.breadcrumb}">casos</a></li>
+                <li aria-hidden="true">/</li>
+                <li class="text-ink-2" th:text="${project.title}">Titulo</li>
+            </ol>
+        </nav>
+
+        <!-- layout: conteudo + TOC -->
+        <div class="relative lg:grid lg:grid-cols-[1fr_200px] lg:gap-16 xl:grid-cols-[1fr_220px]">
+
+            <!-- conteudo principal -->
+            <article>
+                <div th:if="${project.planned()}" class="mb-6 flex items-center gap-4">
+                    <span class="status-badge"><span class="status-dot"></span><span th:text="#{project.badge}">em construcao</span></span>
+                </div>
+
+                <h1 class="max-w-[22ch] text-4xl md:text-5xl" th:text="${project.title}">Titulo</h1>
+                <p class="mt-5 max-w-prose text-lg text-ink-2" th:text="${project.summary}">Resumo</p>
+
+                <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tecnologias">
+                    <li th:each="s : ${project.stack}" th:text="${s}"
+                        class="rounded-card border border-line px-2 py-1 font-mono text-[12px] text-ink-2">tech</li>
+                </ul>
+
+                <!-- diagrama de arquitetura por caso -->
+                <div class="mt-10 rounded-card border border-line bg-surface/60 p-6"
+                     th:aria-label="'Diagrama de arquitetura: ' + ${project.title}">
+                    <p class="label mb-4" th:text="#{case.diagram.label}">diagrama</p>
+                    <div class="case-diagram" th:attr="data-slug=${project.slug}"
+                         role="img" th:aria-label="${project.title + ' - fluxo de dados'}">
+                        <!-- svg gerado por JS baseado no slug -->
+                    </div>
+                </div>
+
+                <!-- conteudo markdown -->
+                <div class="prose-content mt-12 max-w-prose" th:utext="${project.bodyHtml}"></div>
+            </article>
+
+            <!-- TOC lateral (desktop) -->
+            <aside id="toc" class="hidden lg:block" aria-label="Índice de seções">
+                <div class="sticky top-20">
+                    <p class="label mb-3 font-mono text-[11px]" th:text="#{case.toc.label}">nesta pagina</p>
+                    <nav aria-label="Seções do caso">
+                        <!-- TOC gerado por JS a partir dos headings do .prose-content -->
+                        <ul id="toc-list" class="flex flex-col gap-1"></ul>
+                    </nav>
+                </div>
+            </aside>
+        </div>
+
+        <!-- navegacao: caso anterior / proximo caso -->
+        <nav class="mt-20 border-t border-line pt-10" aria-label="Navegacao entre casos">
+            <div class="grid gap-4 sm:grid-cols-2">
+                <a th:href="${casesPath} + ${prevProject.slug}" class="case-nav-link">
+                    <span class="font-mono text-[11px] text-ink-3" th:text="#{case.nav.prev}">caso anterior</span>
+                    <span class="text-ink hover:text-accent" th:text="${prevProject.title}">Anterior</span>
+                </a>
+                <a th:href="${casesPath} + ${nextProject.slug}" class="case-nav-link text-right">
+                    <span class="font-mono text-[11px] text-ink-3" th:text="#{case.nav.next}">proximo caso</span>
+                    <span class="text-ink hover:text-accent" th:text="${nextProject.title}">Proximo</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<div th:replace="~{fragments/cmdpalette :: cmdpalette}"></div>
+
+<script th:attr="nonce=${nonce}" th:src="@{/js/app.js}"></script>
+<script th:attr="nonce=${nonce}" th:src="@{/js/detail.js}"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<body>
+
+<form th:fragment="form" id="contact-form" th:object="${contactForm}"
+      th:action="${base} + '/contato'" method="post"
+      th:attr="hx-post=${base} + '/contato'" hx-target="#contact-panel" hx-swap="innerHTML"
+      hx-disabled-elt="#contact-submit"
+      class="flex flex-col gap-5" novalidate>
+
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+           class="hidden" th:field="*{website}">
+    <input type="hidden" name="renderedAt" th:value="${renderedAt}">
+
+    <div class="flex flex-col gap-2">
+        <label for="campo-nome" class="label" th:text="#{contact.field.name}">nome</label>
+        <input type="text" th:id="'campo-nome'" th:field="*{nome}" class="field-input"
+               autocomplete="name" aria-describedby="nome-erro"
+               th:attr="aria-invalid=${#fields.hasErrors('nome')} ? 'true' : null">
+        <p id="nome-erro" class="text-[13px] text-err" th:if="${#fields.hasErrors('nome')}"
+           th:text="${#fields.errors('nome')[0]}">erro</p>
+    </div>
+
+    <div class="flex flex-col gap-2">
+        <label for="campo-contato" class="label" th:text="#{contact.field.contact}">e-mail ou whatsapp</label>
+        <input type="text" th:id="'campo-contato'" th:field="*{contato}" class="field-input"
+               autocomplete="email" aria-describedby="contato-erro"
+               th:attr="aria-invalid=${#fields.hasErrors('contato')} ? 'true' : null">
+        <p id="contato-erro" class="text-[13px] text-err" th:if="${#fields.hasErrors('contato')}"
+           th:text="${#fields.errors('contato')[0]}">erro</p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+            <label for="campo-tipo" class="label" th:text="#{contact.field.type}">tipo de demanda</label>
+            <select th:id="'campo-tipo'" th:field="*{tipo}" class="field-input" aria-describedby="tipo-erro">
+                <option value="" th:text="#{contact.field.select}">Selecione</option>
+                <option th:each="t : ${demandTypes}" th:value="${t.name()}"
+                        th:text="#{demand.__${t.name()}__}">tipo</option>
+            </select>
+            <p id="tipo-erro" class="text-[13px] text-err" th:if="${#fields.hasErrors('tipo')}"
+               th:text="${#fields.errors('tipo')[0]}">erro</p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label for="campo-prazo" class="label" th:text="#{contact.field.deadline}">prazo estimado</label>
+            <select th:id="'campo-prazo'" th:field="*{prazo}" class="field-input" aria-describedby="prazo-erro">
+                <option value="" th:text="#{contact.field.select}">Selecione</option>
+                <option th:each="d : ${deadlines}" th:value="${d.name()}"
+                        th:text="#{deadline.__${d.name()}__}">prazo</option>
+            </select>
+            <p id="prazo-erro" class="text-[13px] text-err" th:if="${#fields.hasErrors('prazo')}"
+               th:text="${#fields.errors('prazo')[0]}">erro</p>
+        </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+        <label for="campo-mensagem" class="label" th:text="#{contact.field.message}">mensagem</label>
+        <textarea th:id="'campo-mensagem'" th:field="*{mensagem}" rows="5" class="field-input py-3"
+                  aria-describedby="mensagem-erro"
+                  th:attr="aria-invalid=${#fields.hasErrors('mensagem')} ? 'true' : null"></textarea>
+        <p id="mensagem-erro" class="text-[13px] text-err" th:if="${#fields.hasErrors('mensagem')}"
+           th:text="${#fields.errors('mensagem')[0]}">erro</p>
+    </div>
+
+    <button type="submit" id="contact-submit" data-magnetic class="btn-primary w-full sm:w-auto">
+        <span th:text="#{contact.submit}">Enviar mensagem</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+    </button>
+</form>
+
+
+<div th:fragment="success" class="rounded-card border border-line bg-raised p-6">
+    <p class="label text-ok" th:text="#{contact.success.label}">mensagem enviada</p>
+    <h3 class="mt-3 text-xl" th:text="#{contact.success.title}">Recebi seu contato.</h3>
+    <p class="mt-2 prose-body" th:text="#{contact.success.body}">corpo</p>
+    <a th:href="${site.whatsappLink}" rel="noopener" class="btn-secondary mt-4" data-autofocus
+       th:text="#{contact.success.cta}">Abrir WhatsApp</a>
+</div>
+
+
+<div th:fragment="error">
+    <div class="rounded-card border border-err/50 bg-raised p-6">
+        <p class="label text-err" th:text="#{contact.error.label}">nao foi possivel enviar</p>
+        <h3 class="mt-3 text-xl" th:text="#{contact.error.title}">O envio falhou agora.</h3>
+        <p class="mt-2 prose-body" th:text="#{contact.error.body}">corpo</p>
+        <a th:href="${site.whatsappLink}" rel="noopener" class="btn-primary mt-4" data-autofocus
+           th:text="#{contact.error.cta}">Chamar no WhatsApp</a>
+    </div>
+    <div class="mt-6">
+        <th:block th:insert="~{contact/fragments :: form}"></th:block>
+    </div>
+</div>
+
+</body>
+</html>

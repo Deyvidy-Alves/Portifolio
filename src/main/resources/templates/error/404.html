@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${htmlLang}" lang="pt-BR" data-type="service">
+<head th:replace="~{fragments/head :: head(#{error.404.title} + ' | Deyvidy Alves', #{error.404.body})}"></head>
+<body class="min-h-screen">
+<div class="bg-layer bg-halo"></div>
+<div class="bg-layer bg-grid"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="wrap flex min-h-[60vh] flex-col justify-center py-20">
+    <p class="label-accent" th:text="#{error.404.index}">erro 404</p>
+    <h1 class="mt-4 text-4xl md:text-5xl" th:text="#{error.404.title}">Pagina nao encontrada</h1>
+    <p class="mt-4 max-w-prose text-ink-2" th:text="#{error.404.body}">texto</p>
+    <div class="mt-8">
+        <a th:href="${homeHref}" class="btn-primary" th:text="#{error.404.cta}">Voltar para o inicio</a>
+    </div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

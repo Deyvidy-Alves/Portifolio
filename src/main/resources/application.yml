@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: deyvidy-site
+  config:
+    import: optional:file:.env[.properties]
+  messages:
+    basename: messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+  thymeleaf:
+    cache: true
+    encoding: UTF-8
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 365d
+        use-last-modified: true
+      chain:
+        strategy:
+          content:
+            enabled: true
+            paths: /css/**,/js/**,/fonts/**
+  mail:
+    host: ${SMTP_HOST:smtp-relay.brevo.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    whitelabel:
+      enabled: false
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,application/javascript,application/json,image/svg+xml
+    min-response-size: 1024
+  forward-headers-strategy: native
+
+management:
+  endpoints:
+    access:
+      default: none
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      access: read-only
+      show-details: never
+      probes:
+        enabled: true
+  health:
+    mail:
+      enabled: false
+
+site:
+  contact-email: ${SITE_CONTACT_EMAIL:deyvidyalvessilvacontato@gmail.com}
+  whatsapp-number: ${SITE_WHATSAPP_NUMBER:5588993544345}
+  base-url: ${SITE_BASE_URL:http://localhost:8080}
+  github: ${SITE_GITHUB:https://github.com/Deyvidy-Alves}
+  linkedin: ${SITE_LINKEDIN:https://linkedin.com/in/deyvidyalves}
+  mail:
+    from: ${SMTP_FROM:deyvidyalvessilvacontato@gmail.com}
+    to: ${SMTP_TO:deyvidyalvessilvacontato@gmail.com}
+
+logging:
+  level:
+    root: INFO

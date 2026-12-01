@@ -1,0 +1,14 @@
+target/
+.env
+*.log
+
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+.taste-skill/
+shots/
+.playwright-mcp/
+/*.png
+.motion-notes.md

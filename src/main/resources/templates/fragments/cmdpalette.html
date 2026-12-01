@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<body>
+<div th:fragment="cmdpalette" id="cmd-palette" hidden
+     role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+    <div class="cmd-box">
+        <input type="search" data-cmd-input class="cmd-input"
+               th:placeholder="#{cmd.placeholder}" autocomplete="off" spellcheck="false">
+        <ul data-cmd-list class="cmd-list" role="listbox" id="cmd-list">
+            <li class="cmd-group-label" th:text="#{cmd.group.nav}" aria-hidden="true">navegar</li>
+            <li data-cmd-item role="option"><span class="cmd-icon" aria-hidden="true">→</span><a th:href="${homeHref} + '#solucoes'" th:text="#{cmd.nav.solutions}">Solucoes</a></li>
+            <li data-cmd-item role="option"><span class="cmd-icon" aria-hidden="true">→</span><a th:href="${#strings.length(casesPath) > 1 ? #strings.substring(casesPath, 0, #strings.length(casesPath) - 1) : casesPath}" th:text="#{cmd.nav.cases}">Casos</a></li>
+            <li data-cmd-item role="option"><span class="cmd-icon" aria-hidden="true">→</span><a th:href="${homeHref} + '#processo'" th:text="#{cmd.nav.process}">Processo</a></li>
+            <li data-cmd-item role="option"><span class="cmd-icon" aria-hidden="true">→</span><a th:href="${homeHref} + '#sobre'" th:text="#{cmd.nav.about}">Sobre</a></li>
+            <li data-cmd-item role="option"><span class="cmd-icon" aria-hidden="true">→</span><a th:href="${homeHref} + '#contato'" th:text="#{cmd.nav.contact}">Contato</a></li>
+
+            <li class="cmd-group-label" th:text="#{cmd.group.lang}" aria-hidden="true">idioma</li>
+            <li data-cmd-item role="option"><span class="cmd-icon" aria-hidden="true">⌥</span><a th:href="${altHref}" th:text="#{nav.lang.switch}">Mudar idioma</a></li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
