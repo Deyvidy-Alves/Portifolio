@@ -26,11 +26,6 @@ public class ContactService {
             return Outcome.SUCCESS;
         }
 
-        if (!mailer.isEnabled()) {
-            log.warn("SMTP nao configurado; contato recebido nao foi enviado por e-mail");
-            return Outcome.ERROR;
-        }
-
         try {
             mailer.send(form, visitorLocale).get(SEND_TIMEOUT_SECONDS, TimeUnit.SECONDS);
             log.info("Contato enviado (tipo={})", form.tipo());

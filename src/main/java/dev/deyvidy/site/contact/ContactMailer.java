@@ -22,6 +22,8 @@ public class ContactMailer {
     private final SiteProperties site;
     private final boolean enabled;
 
+    private static final org.slf4j.Logger log = LoggerFactory.getLogger(ContactMailer.class);
+
     public ContactMailer(JavaMailSender mailSender,
                          SiteProperties site,
                          @Value("${spring.mail.password:}") String smtpPassword) {
@@ -29,8 +31,7 @@ public class ContactMailer {
         this.site = site;
         this.enabled = smtpPassword != null && !smtpPassword.isBlank();
         if (!enabled) {
-            LoggerFactory.getLogger(ContactMailer.class)
-                    .warn("SMTP_PASSWORD ausente: envio de contato desativado; o formulario respondera com fallback de WhatsApp");
+            log.warn("SMTP_PASSWORD ausente: emails serao impressos no log (modo dev)");
         }
     }
 
@@ -40,6 +41,13 @@ public class ContactMailer {
 
     @Async("mailExecutor")
     public CompletableFuture<Void> send(ContactForm form, Locale visitorLocale) {
+        String body = buildBody(form, visitorLocale);
+
+        if (!enabled) {
+            log.info("[DEV] Email nao enviado (SMTP ausente). Conteudo:\nAssunto: Contato pelo site: {}\n{}", form.tipo().getLabel(), body);
+            return CompletableFuture.completedFuture(null);
+        }
+
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(site.mail().from());
         message.setTo(site.mail().to());
@@ -50,7 +58,7 @@ public class ContactMailer {
             message.setReplyTo(replyTo);
         }
 
-        message.setText(buildBody(form, visitorLocale));
+        message.setText(body);
         mailSender.send(message);
         return CompletableFuture.completedFuture(null);
     }
