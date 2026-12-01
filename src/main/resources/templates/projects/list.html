@@ -57,6 +57,7 @@
                     <div class="flex items-center gap-2">
                         <p class="label-accent" th:text="${p.stack[0]}">stack</p>
                         <span th:if="${p.planned()}" class="rounded-card border border-line px-2 py-0.5 font-mono text-[11px] text-ink-3" th:text="#{work.status.planned}">em construcao</span>
+                        <span class="ml-auto font-mono text-[11px] text-ink-3" th:text="${p.readTimeMinutes() + ' min'}">3 min</span>
                     </div>
                     <h2 class="text-xl" th:text="${p.title}">Titulo</h2>
                     <p class="prose-body" th:text="${p.summary}">Resumo</p>

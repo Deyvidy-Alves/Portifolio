@@ -20,4 +20,11 @@ public record Project(
     public boolean isStudy() {
         return "study".equals(track);
     }
+
+    public int readTimeMinutes() {
+        String text = bodyHtml.replaceAll("<[^>]+>", " ");
+        long words = java.util.Arrays.stream(text.split("\\s+"))
+                .filter(w -> !w.isBlank()).count();
+        return (int) Math.max(1, Math.round(words / 200.0));
+    }
 }
