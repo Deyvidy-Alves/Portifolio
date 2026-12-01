@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${htmlLang}" lang="pt-BR" data-type="service">
+<head th:replace="~{fragments/head :: head(#{meta.title}, #{meta.description})}"></head>
+<body class="min-h-screen">
+
+<div class="bg-layer bg-halo"></div>
+<div class="bg-layer bg-grid"></div>
+<div class="bg-layer bg-grain"></div>
+
+<div id="reading-progress-bar" aria-hidden="true"><div id="reading-progress"></div></div>
+
+<a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-card focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+   th:text="#{skip}">Pular para o conteudo</a>
+
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<main id="conteudo">
+
+    <section id="home" class="relative scroll-mt-14 lg:flex lg:min-h-[calc(100vh-56px)] lg:items-stretch">
+        <!-- Left column: text content (38% desktop) -->
+        <div class="flex flex-col justify-center px-5 py-16 md:px-10 xl:px-20 lg:w-[38%] lg:py-20">
+            <p class="label-accent line-mask"><span class="line-inner" th:text="#{hero.label}">java</span></p>
+            <h1 class="mt-5 text-hero text-balance">
+                <span class="line-mask" data-i="1"><span class="line-inner" th:text="#{hero.title.l1}">Back-ends</span></span>
+                <span class="line-mask text-ink-2" data-i="2"><span class="line-inner" th:text="#{hero.title.l2}">em producao.</span></span>
+            </h1>
+            <p class="fade-up mt-6 max-w-prose text-lg text-ink-2" data-i="3" th:text="#{hero.subtitle}">
+                APIs, integracoes, mensageria e infraestrutura.
+            </p>
+            <div class="fade-up mt-8 flex flex-col gap-3 sm:flex-row" data-i="4">
+                <a href="#contato" data-magnetic class="btn-primary">
+                    <span th:text="#{hero.cta.primary}">Falar sobre um projeto</span>
+                    <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="#casos" class="btn-secondary" th:text="#{hero.cta.secondary}">Ver casos</a>
+            </div>
+        </div>
+
+        <!-- Right column: canvas fills full column height (62% desktop) -->
+        <div class="fade-up relative min-h-[400px] lg:flex-1" data-i="3" id="archContainer">
+            <canvas data-arch class="absolute inset-0 block h-full w-full"
+                    role="img" th:aria-label="#{hero.viz.caption}"></canvas>
+            <p class="label absolute left-4 top-4" th:text="#{hero.viz.caption}">arquitetura em execucao</p>
+        </div>
+    </section>
+
+    <section id="solucoes" class="section-sep section scroll-mt-16">
+        <div class="wrap">
+            <p class="label reveal" th:text="#{solutions.index}">01</p>
+            <h2 class="reveal mt-4 max-w-[22ch] text-3xl md:text-4xl" data-i="1" th:text="#{solutions.heading}">O que eu entrego</h2>
+
+            <div class="mt-12 grid gap-6 md:grid-cols-3">
+                <article class="card card-glow reveal flex flex-col gap-4" data-i="0">
+                    <p class="label-accent" th:text="#{solutions.a.tag}">a</p>
+                    <h3 class="text-xl" th:text="#{solutions.a.title}">Servicos e APIs</h3>
+                    <p class="prose-body" th:text="#{solutions.a.problem}">problema</p>
+                    <p class="prose-body" th:text="#{solutions.a.deliver}">entrega</p>
+                    <p class="mt-auto font-mono text-[13px] text-ink-3" th:text="#{solutions.a.outcome}">no final</p>
+                </article>
+                <article class="card card-glow reveal flex flex-col gap-4" data-i="1">
+                    <p class="label-accent" th:text="#{solutions.b.tag}">b</p>
+                    <h3 class="text-xl" th:text="#{solutions.b.title}">Mensageria</h3>
+                    <p class="prose-body" th:text="#{solutions.b.problem}">problema</p>
+                    <p class="prose-body" th:text="#{solutions.b.deliver}">entrega</p>
+                    <p class="mt-auto font-mono text-[13px] text-ink-3" th:text="#{solutions.b.outcome}">no final</p>
+                </article>
+                <article class="card card-glow reveal flex flex-col gap-4" data-i="2">
+                    <p class="label-accent" th:text="#{solutions.c.tag}">c</p>
+                    <h3 class="text-xl" th:text="#{solutions.c.title}">Infraestrutura</h3>
+                    <p class="prose-body" th:text="#{solutions.c.problem}">problema</p>
+                    <p class="prose-body" th:text="#{solutions.c.deliver}">entrega</p>
+                    <p class="mt-auto font-mono text-[13px] text-ink-3" th:text="#{solutions.c.outcome}">no final</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="casos" class="section-sep section scroll-mt-16">
+        <div class="wrap">
+            <p class="label reveal" th:text="#{work.index}">02</p>
+            <h2 class="reveal mt-4 max-w-[26ch] text-3xl md:text-4xl" data-i="1" th:text="#{work.heading}">Casos reais</h2>
+            <p class="reveal mt-4 prose-body" data-i="2" th:text="#{work.intro}">intro</p>
+
+            <!-- faixa 1: casos reais -->
+            <div class="mt-10">
+                <p class="label reveal mb-6" th:text="#{work.section.real}">casos reais</p>
+                <div class="grid gap-6 md:grid-cols-2">
+                    <th:block th:each="p : ${projects}">
+                    <article th:if="${!p.isStudy()}" class="card card-glow reveal flex flex-col gap-4" data-i="0">
+                        <div class="flex items-center gap-2">
+                            <p class="label-accent" th:text="${p.stack[0]}">stack</p>
+                            <span th:if="${p.planned()}" class="rounded-card border border-line px-2 py-0.5 font-mono text-[11px] text-ink-3" th:text="#{work.status.planned}">em construção</span>
+                        </div>
+                        <h3 class="text-xl" th:text="${p.title}">Titulo</h3>
+                        <p class="prose-body" th:text="${p.summary}">Resumo</p>
+
+                        <div th:if="${p.slug == 'pipeline-midia'}" class="flex items-baseline gap-2 font-display">
+                            <span class="text-4xl text-accent" data-count-from="6" data-count-to="50" data-count-suffix="+">50+</span>
+                            <span class="font-mono text-[13px] text-ink-3" th:text="#{work.metric.sources}">fontes/dia</span>
+                        </div>
+                        <div th:if="${p.slug == 'disco-cheio'}" class="flex items-baseline gap-2 font-display">
+                            <span class="text-4xl text-accent"><span data-count-to="19">19</span> GB</span>
+                            <span class="font-mono text-[13px] text-ink-3" th:text="#{work.metric.recovered}">recuperados</span>
+                        </div>
+
+                        <ul class="mt-1 flex flex-wrap gap-2">
+                            <li th:each="s : ${p.stack}" th:text="${s}"
+                                class="rounded-card border border-line px-2 py-1 font-mono text-[12px] text-ink-2">tech</li>
+                        </ul>
+                        <a th:if="${!p.planned()}" th:href="${casesPath} + ${p.slug}"
+                           class="mt-auto inline-flex items-center gap-1 font-mono text-[13px] text-accent hover:text-accent-hover">
+                            <span th:text="#{work.read}">ler o caso</span><span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </article>
+                    </th:block>
+                </div>
+            </div>
+
+            <!-- faixa 2: estudos de arquitetura -->
+            <div class="mt-16">
+                <div class="reveal mb-6 flex flex-wrap items-baseline gap-4">
+                    <p class="label" th:text="#{work.section.study}">estudos de arquitetura</p>
+                    <span class="study-badge" th:text="#{work.section.study.note}">cenário de referência</span>
+                </div>
+                <div class="grid gap-6 md:grid-cols-3">
+                    <th:block th:each="p : ${projects}">
+                    <article th:if="${p.isStudy()}" class="card card-glow reveal flex flex-col gap-4" data-i="0">
+                        <p class="label" th:text="${p.stack[0]}">stack</p>
+                        <h3 class="text-xl" th:text="${p.title}">Titulo</h3>
+                        <p class="prose-body" th:text="${p.summary}">Resumo</p>
+                        <ul class="mt-1 flex flex-wrap gap-2">
+                            <li th:each="s : ${p.stack}" th:text="${s}"
+                                class="rounded-card border border-line px-2 py-1 font-mono text-[12px] text-ink-2">tech</li>
+                        </ul>
+                        <a th:href="${casesPath} + ${p.slug}"
+                           class="mt-auto inline-flex items-center gap-1 font-mono text-[13px] text-accent hover:text-accent-hover">
+                            <span th:text="#{work.read}">ler o caso</span><span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </article>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="processo" class="section-sep section scroll-mt-16">
+        <div class="wrap">
+            <p class="label reveal" th:text="#{process.index}">04</p>
+            <h2 class="reveal mt-4 text-3xl md:text-4xl" data-i="1" th:text="#{process.heading}">Como eu trabalho</h2>
+
+            <ol data-timeline class="relative mt-12 flex flex-col gap-8">
+                <li class="timeline-rail" aria-hidden="true"></li>
+                <li class="timeline-node reveal">
+                    <span class="timeline-dot-wrap"><span class="timeline-dot"></span></span>
+                    <div>
+                        <p class="label-accent">etapa 01</p>
+                        <h3 class="mt-1 text-lg" th:text="#{process.s1.title}">Diagnostico</h3>
+                        <p class="mt-1 prose-body" th:text="#{process.s1.desc}">desc</p>
+                    </div>
+                </li>
+                <li class="timeline-node reveal" data-i="1">
+                    <span class="timeline-dot-wrap"><span class="timeline-dot"></span></span>
+                    <div>
+                        <p class="label-accent">etapa 02</p>
+                        <h3 class="mt-1 text-lg" th:text="#{process.s2.title}">Arquitetura</h3>
+                        <p class="mt-1 prose-body" th:text="#{process.s2.desc}">desc</p>
+                    </div>
+                </li>
+                <li class="timeline-node reveal" data-i="2">
+                    <span class="timeline-dot-wrap"><span class="timeline-dot"></span></span>
+                    <div>
+                        <p class="label-accent">etapa 03</p>
+                        <h3 class="mt-1 text-lg" th:text="#{process.s3.title}">Desenvolvimento</h3>
+                        <p class="mt-1 prose-body" th:text="#{process.s3.desc}">desc</p>
+                    </div>
+                </li>
+                <li class="timeline-node reveal" data-i="3">
+                    <span class="timeline-dot-wrap"><span class="timeline-dot"></span></span>
+                    <div>
+                        <p class="label-accent">etapa 04</p>
+                        <h3 class="mt-1 text-lg" th:text="#{process.s4.title}">Deploy</h3>
+                        <p class="mt-1 prose-body" th:text="#{process.s4.desc}">desc</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="experiencia" class="section-sep section scroll-mt-16">
+        <div class="wrap">
+            <p class="label reveal" th:text="#{experience.index}">05</p>
+            <h2 class="reveal mt-4 text-3xl md:text-4xl" data-i="1" th:text="#{experience.heading}">Experiencia</h2>
+
+            <ol data-timeline class="relative mt-12 flex flex-col gap-8">
+                <li class="timeline-rail" aria-hidden="true"></li>
+                <li class="timeline-node reveal">
+                    <span class="timeline-dot-wrap"><span class="timeline-dot"></span></span>
+                    <div>
+                        <h3 class="text-lg">BrasPub</h3>
+                        <p class="label-accent mt-1" th:text="#{experience.braspub.role}">Engenheiro</p>
+                        <p class="mt-2 prose-body" th:text="#{experience.braspub.desc}">desc</p>
+                    </div>
+                </li>
+                <li class="timeline-node reveal" data-i="1">
+                    <span class="timeline-dot-wrap"><span class="timeline-dot"></span></span>
+                    <div>
+                        <h3 class="text-lg">Datum</h3>
+                        <p class="label-accent mt-1" th:text="#{experience.datum.role}">Back-end</p>
+                        <p class="mt-2 prose-body" th:text="#{experience.datum.desc}">desc</p>
+                    </div>
+                </li>
+                <li class="timeline-node reveal" data-i="2">
+                    <span class="timeline-dot-wrap"><span class="timeline-dot"></span></span>
+                    <div>
+                        <h3 class="text-lg">Stack Labs</h3>
+                        <p class="label-accent mt-1" th:text="#{experience.stacklabs.role}">Freelance</p>
+                        <p class="mt-2 prose-body" th:text="#{experience.stacklabs.desc}">desc</p>
+                    </div>
+                </li>
+                <li class="timeline-node reveal" data-i="3">
+                    <span class="timeline-dot-wrap"><span class="timeline-dot"></span></span>
+                    <div>
+                        <h3 class="text-lg">Vortex Technologies</h3>
+                        <p class="label-accent mt-1" th:text="#{experience.vortex.role}">Back-end</p>
+                        <p class="mt-2 prose-body" th:text="#{experience.vortex.desc}">desc</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="sobre" class="section-sep section scroll-mt-16">
+        <div class="wrap grid gap-12 lg:grid-cols-[1fr_1fr]">
+            <div class="reveal">
+                <p class="label" th:text="#{about.index}">06</p>
+                <h2 class="mt-4 max-w-[20ch] text-3xl md:text-4xl" th:text="#{about.heading}">Engenheiro</h2>
+                <div class="mt-6 flex flex-col gap-4">
+                    <p class="prose-body" th:text="#{about.p1}">p1</p>
+                    <p class="prose-body" th:text="#{about.p2}">p2</p>
+                </div>
+                <div class="mt-8 grid gap-6 sm:grid-cols-3">
+                    <div>
+                        <p class="label" th:text="#{about.education.label}">formacao</p>
+                        <p class="mt-2 text-sm text-ink-2" th:text="#{about.education.1}">curso</p>
+                        <p class="mt-1 text-sm text-ink-2" th:text="#{about.education.2}">curso</p>
+                    </div>
+                    <div>
+                        <p class="label" th:text="#{about.certs.label}">certificacoes</p>
+                        <p class="mt-2 text-sm text-ink-2" th:text="#{about.certs.1}">cert</p>
+                        <p class="mt-1 text-sm text-ink-2" th:text="#{about.certs.2}">cert</p>
+                        <p class="mt-1 text-sm text-ink-2" th:text="#{about.certs.3}">cert</p>
+                    </div>
+                    <div>
+                        <p class="label" th:text="#{about.langs.label}">idiomas</p>
+                        <p class="mt-2 text-sm text-ink-2" th:text="#{about.langs.1}">pt</p>
+                        <p class="mt-1 text-sm text-ink-2" th:text="#{about.langs.2}">en</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stack" class="reveal scroll-mt-16" data-i="1">
+                <p class="label" th:text="#{stack.index}">07</p>
+                <h2 class="mt-4 text-3xl md:text-4xl" th:text="#{stack.heading}">Stack</h2>
+                <dl class="mt-6 flex flex-col divide-y divide-line border-y border-line">
+                    <div class="flex flex-col gap-1 py-5 sm:flex-row sm:gap-6">
+                        <dt class="w-44 shrink-0 font-mono text-[13px] text-accent" th:text="#{stack.java.name}">java</dt>
+                        <dd class="text-lg text-ink" th:text="#{stack.java.body}">Java 21, Spring Boot</dd>
+                    </div>
+                    <div class="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
+                        <dt class="w-44 shrink-0 font-mono text-[13px] text-ink-3" th:text="#{stack.data.name}">dados</dt>
+                        <dd class="text-ink-2" th:text="#{stack.data.body}">PostgreSQL</dd>
+                    </div>
+                    <div class="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
+                        <dt class="w-44 shrink-0 font-mono text-[13px] text-ink-3" th:text="#{stack.infra.name}">infra</dt>
+                        <dd class="text-ink-2" th:text="#{stack.infra.body}">Docker</dd>
+                    </div>
+                    <div class="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
+                        <dt class="w-44 shrink-0 font-mono text-[13px] text-ink-3" th:text="#{stack.langs.name}">outras</dt>
+                        <dd class="text-ink-2" th:text="#{stack.langs.body}">Node.js</dd>
+                    </div>
+                    <div class="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
+                        <dt class="w-44 shrink-0 font-mono text-[13px] text-ink-3" th:text="#{stack.front.name}">front-end</dt>
+                        <dd class="text-ink-2" th:text="#{stack.front.body}">React</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <div class="wrap mt-12">
+            <div class="marquee border-y border-line py-3">
+                <div class="marquee-track font-mono text-[13px] text-ink-3" aria-hidden="true">
+                    <span class="text-accent">Java</span><span class="text-accent">Spring Boot</span><span>Kafka</span><span>Camel</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Kubernetes</span><span>Linux</span><span>GCP</span><span>AWS</span><span>Datadog</span>
+                    <span class="text-accent">Java</span><span class="text-accent">Spring Boot</span><span>Kafka</span><span>Camel</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Kubernetes</span><span>Linux</span><span>GCP</span><span>AWS</span><span>Datadog</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="section-sep section scroll-mt-16">
+        <div class="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+            <div class="reveal">
+                <p class="label" th:text="#{contact.index}">08</p>
+                <h2 class="mt-4 max-w-[22ch] text-3xl md:text-4xl" th:text="#{contact.heading}">Vamos conversar</h2>
+                <p class="mt-4 prose-body" th:text="#{contact.intro}">intro</p>
+
+                <div id="contact-panel" class="mt-8" aria-live="polite">
+                    <th:block th:insert="~{contact/fragments :: form}"></th:block>
+                </div>
+            </div>
+
+            <aside class="reveal flex flex-col gap-4" data-i="1">
+                <p class="label" th:text="#{contact.direct}">direto</p>
+                <a th:href="${site.whatsappLink}" rel="noopener" class="card card-glow flex flex-col gap-1">
+                    <span class="font-mono text-[13px] text-ink-3">whatsapp</span>
+                    <span class="text-lg text-ink" th:text="${site.whatsappDisplay}">(88) 0000-0000</span>
+                </a>
+                <a th:href="'mailto:' + ${site.contactEmail}" class="card card-glow flex flex-col gap-1">
+                    <span class="font-mono text-[13px] text-ink-3">e-mail</span>
+                    <span class="break-all text-lg text-ink" th:text="${site.contactEmail}">email</span>
+                </a>
+                <div class="grid grid-cols-2 gap-4">
+                    <a th:href="${site.github}" rel="noopener me" class="card card-glow flex flex-col gap-1">
+                        <span class="font-mono text-[13px] text-ink-3">github</span>
+                        <span class="text-ink">Deyvidy-Alves</span>
+                    </a>
+                    <a th:href="${site.linkedin}" rel="noopener me" class="card card-glow flex flex-col gap-1">
+                        <span class="font-mono text-[13px] text-ink-3">linkedin</span>
+                        <span class="text-ink">deyvidyalves</span>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:attr="nonce=${nonce}" th:src="@{/js/htmx.min.js}"></script>
+<div th:replace="~{fragments/cmdpalette :: cmdpalette}"></div>
+
+<script th:attr="nonce=${nonce}" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script th:attr="nonce=${nonce}" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script th:attr="nonce=${nonce}" th:src="@{/js/app.js}"></script>
+</body>
+</html>
